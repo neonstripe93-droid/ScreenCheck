@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ScreenCheck">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ScreenCheck — Movie & Site Research</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2a3b55;--text:#edf3fb;--muted:#a7b6ca;--accent:#71d5b3;--warn:#f4c36b;--bad:#ff8f8f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a2b,var(--bg) 340px);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}.top{padding:26px 2px 18px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.top h1{font-size:32px;margin:6px 0}.top p{color:var(--muted);margin:0;max-width:600px}.panel{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 8px 28px #0003}.panel h2{font-size:18px;margin:0 0 12px}.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0}.field,input,textarea,select{background:#0c1728;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px;font:inherit;width:100%}button,.btn{border:0;border-radius:11px;padding:12px 14px;background:var(--accent);color:#092019;font-weight:750;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.btn.secondary,button.secondary{background:#243650;color:var(--text);border:1px solid #38506e}.btn.small,button.small{padding:8px 10px;font-size:12px}.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.source{background:#1b2a40;border:1px solid #344963;color:var(--text);border-radius:12px;padding:12px;text-decoration:none;display:block}.source b{display:block}.source span{font-size:12px;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.pill{display:inline-block;border:1px solid #39516d;border-radius:99px;padding:3px 8px;color:var(--muted);font-size:11px}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.tabs button{white-space:nowrap}.tabs button.active{background:var(--accent);color:#092019}.tabpane[hidden]{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .wide{grid-column:1/-1}label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}.card{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#101b2c}.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{margin:0 0 4px;font-size:16px;overflow-wrap:anywhere}.score{font-size:20px;font-weight:800;color:var(--accent)}.muted{color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#0b1728;border-radius:10px;padding:9px}.metric strong{display:block;font-size:13px}.metric span{color:var(--muted);font-size:12px}.empty{color:var(--muted);text-align:center;padding:22px 8px}.danger{color:var(--warn)}.footer{color:var(--muted);font-size:12px;padding:8px 2px 30px}.link{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:440px){.searchrow{flex-direction:column}.sources{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}.top h1{font-size:29px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div class="eyebrow">Research dashboard · iPhone friendly</div>
+<h1>ScreenCheck</h1>
+<p>Search movie discussion and legal availability, then compare reported site safety and viewing experience. Your notes stay on this device.</p>
+</header>
+
+<section class="panel">
+<h2>Search a movie</h2>
+<div class="searchrow">
+<input id="movieQuery" placeholder="Movie title (e.g. Avengers: Doomsday)" autocomplete="off">
+<button id="searchBtn">Search</button>
+</div>
+<div class="sources" id="movieSources">
+<a class="source" id="redditMovie" target="_blank" rel="noopener"><b>Reddit: movie discussion</b><span>CAM quality, theater experience, user reports</span></a>
+<a class="source" id="justwatch" target="_blank" rel="noopener"><b>JustWatch</b><span>Legal streaming, rental & purchase options</span></a>
+<a class="source" id="googleMovie" target="_blank" rel="noopener"><b>Web search</b><span>Official release and distribution information</span></a>
+<a class="source" id="redditCam" target="_blank" rel="noopener"><b>Reddit: recording-quality reports</b><span>Search discussion, not playback links</span></a>
+</div>
+<p class="hint">Search links open source pages in your browser. This app does not host, fetch, or play movie files.</p>
+</section>
+
+<nav class="tabs" aria-label="Sections">
+<button class="active" data-tab="sites">Site scorecard</button>
+<button class="secondary" data-tab="evidence">Reddit evidence</button>
+<button class="secondary" data-tab="notes">Project notes</button>
+</nav>
+
+<section id="sites" class="tabpane panel">
+<div class="row" style="justify-content:space-between">
+<h2>Site scorecard</h2><button class="small" id="addSite">＋ Add site</button>
+</div>
+<p class="hint">Enter domains you are researching. Evaluate reputation and reported user experience without visiting suspicious pages or testing unauthorized streams.</p>
+<div id="siteList"></div>
+</section>
+
+<section id="evidence" class="tabpane panel" hidden>
+<h2>Reddit evidence finder</h2>
+<label for="domainQuery">Site/domain or topic</label>
+<div class="searchrow"><input id="domainQuery" placeholder="e.g. example.com or pop-up ads"><button id="redditSearch">Find posts</button></div>
+<div class="sources" id="evidenceSources">
+<a class="source" id="redditExact" target="_blank" rel="noopener"><b>Reddit exact search</b><span>Search all Reddit</span></a>
+<a class="source" id="redditPiracy" target="_blank" rel="noopener"><b>r/Piracy search</b><span>Community discussion</span></a>
+<a class="source" id="redditScams" target="_blank" rel="noopener"><b>Reddit security reports</b><span>Scam, malware and redirect complaints</span></a>
+<a class="source" id="urlvoid" target="_blank" rel="noopener"><b>URLVoid</b><span>Domain reputation lookup</span></a>
+<a class="source" id="virusTotal" target="_blank" rel="noopener"><b>VirusTotal</b><span>URL/domain security checks</span></a>
+<a class="source" id="safeBrowsing" target="_blank" rel="noopener"><b>Google Safe Browsing</b><span>Site status check</span></a>
+</div>
+<p class="hint">A Reddit mention count is not a popularity measurement unless you define the search period and remove duplicates. Record post URLs and dates manually.</p>
+<hr>
+<h2>Source to start with</h2>
+<p class="muted">The r/Piracy Movies &amp; TV wiki is a changing community index. Its own notice says links were moderator-reviewed but still says to proceed with caution. A community listing is not a security guarantee.</p>
+<a class="btn secondary" href="https://www.reddit.com/r/Piracy/wiki/megathread/movies_and_tv/" target="_blank" rel="noopener">Open supplied Reddit megathread ↗</a>
+</section>
+
+<section id="notes" class="tabpane panel" hidden>
+<h2>Project notes</h2>
+<label for="projectNotes">Observations, methodology and conclusions</label>
+<textarea id="projectNotes" rows="8" placeholder="Record date, search terms, sample size, positive/negative comments, limitations..."></textarea>
+<div class="row" style="margin-top:10px">
+<button id="exportBtn">Export research JSON</button>
+<button class="secondary" id="importBtn">Import JSON</button>
+<input id="importFile" type="file" accept="application/json" hidden>
+</div>
+<p class="hint">Data is stored locally in this browser. Export a backup before clearing Safari website data or changing devices.</p>
+</section>
+
+<footer class="footer">
+<strong>Method note:</strong> Scores are your recorded observations, not automated scans. A high Reddit mention count does not establish safety, legality, quality, or reliability. Do not install extensions, download players, enter payment details, or allow notifications from unfamiliar sites.
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='screencheck_research_v1';
+let state={sites:[],notes:''};
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||'{}');state={...state,...x};}catch(e){}}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));}
+function enc(s){return encodeURIComponent(s.trim());}
+function setSearchLinks(){
+ const q=$('movieQuery').value.trim()||'Avengers Doomsday';
+ $('redditMovie').href='https://www.reddit.com/search/?q='+enc('"'+q+'" movie discussion quality');
+ $('justwatch').href='https://www.justwatch.com/us/search?q='+enc(q);
+ $('googleMovie').href='https://www.google.com/search?q='+enc(q+' official streaming release');
+ $('redditCam').href='https://www.reddit.com/search/?q='+enc('"'+q+'" CAM recording quality');
+}
+function setEvidenceLinks(){
+ const q=$('domainQuery').value.trim()||'movie streaming site popups';
+ $('redditExact').href='https://www.reddit.com/search/?q='+enc('"'+q+'"');
+ $('redditPiracy').href='https://www.reddit.com/r/Piracy/search/?q='+enc(q)+'&restrict_sr=1&sort=relevance&t=year';
+ $('redditScams').href='https://www.reddit.com/search/?q='+enc(q+' scam malware redirects popups');
+ const domain=q.replace(/^https?:\/\//,'').split('/')[0];
+ $('urlvoid').href='https://www.urlvoid.com/scan/'+enc(domain)+'/';
+ $('virusTotal').href='https://www.virustotal.com/gui/search/'+enc(domain);
+ $('safeBrowsing').href='https://transparencyreport.google.com/safe-browsing/search?url='+enc(domain);
+}
+function score(s){const vals=['popups','quality','security','reliability'].map(k=>Number(s[k]||3));return Math.round(((vals[0]+vals[1]+vals[2]+vals[3])/20)*100);}
+function render(){
+ const root=$('siteList');root.innerHTML='';
+ if(!state.sites.length){root.innerHTML='<div class="empty">No sites added yet. Add a research subject to start your comparison.</div>';return;}
+ state.sites.forEach((s,i)=>{
+  const el=document.createElement('article');el.className='card';
+  el.innerHTML=`<div class="cardhead"><div style="flex:1;min-width:0"><h3>${escapeHtml(s.name||'Unnamed domain')}</h3><div class="muted" style="font-size:12px">${escapeHtml(s.domain||'Domain not entered')}</div></div><div class="score">${score(s)}<small style="font-size:11px;color:#a7b6ca">/100</small></div></div>
+  <label>Site / domain</label><input data-i="${i}" data-k="name" value="${attr(s.name||'')}" placeholder="Research label">
+  <label>Domain (for reputation checks only)</label><input data-i="${i}" data-k="domain" value="${attr(s.domain||'')}" placeholder="example.com">
+  <div class="metrics">
+   ${metric(i,'mentions','Reddit mentions',s.mentions??0,'Number of relevant posts in your sample')}
+   ${metric(i,'popups','Pop-up experience',s.popups??3,'1 intrusive · 5 minimal')}
+   ${metric(i,'quality','Reported quality',s.quality??3,'1 poor · 5 strong')}
+   ${metric(i,'security','Security reputation',s.security??3,'1 risky · 5 clean reports')}
+   ${metric(i,'reliability','Reliability',s.reliability??3,'1 unreliable · 5 consistent')}
+  </div>
+  <label>Evidence URLs and dated observations</label><textarea data-i="${i}" data-k="evidence" rows="2" placeholder="Paste Reddit post URLs; note dates and what users said">${escapeHtml(s.evidence||'')}</textarea>
+  <div class="row" style="margin-top:9px"><button class="secondary small" data-action="search" data-i="${i}">Search Reddit reports</button><button class="secondary small" data-action="remove" data-i="${i}">Remove</button></div>`;
+  root.appendChild(el);
+ });
+ root.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('change',e=>{const i=+e.target.dataset.i,k=e.target.dataset.k;state.sites[i][k]=e.target.value;save();render();}));
+ root.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{const s=state.sites[+btn.dataset.i];if(btn.dataset.action==='remove'){state.sites.splice(+btn.dataset.i,1);save();render();}else{$('domainQuery').value=s.domain||s.name||'';setEvidenceLinks();document.querySelector('[data-tab="evidence"]').click();}}));
+}
+function metric(i,k,title,value,desc){return `<div class="metric"><strong>${title}: ${escapeHtml(String(value))}</strong><span>${desc}</span><input type="number" min="${k==='mentions'?0:1}" max="${k==='mentions'?100000:5}" step="1" data-i="${i}" data-k="${k}" value="${attr(String(value))}"></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function attr(s){return escapeHtml(s);}
+load();
+if(!state.sites.length)state.sites=[{name:'Research site 1',domain:'',mentions:0,popups:3,quality:3,security:3,reliability:3,evidence:''}];
+$('projectNotes').value=state.notes||'';
+render();setSearchLinks();setEvidenceLinks();
+$('searchBtn').onclick=()=>{setSearchLinks();$('movieSources').scrollIntoView({behavior:'smooth',block:'nearest'});};
+$('movieQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchBtn').click();});
+$('redditSearch').onclick=setEvidenceLinks;
+$('domainQuery').addEventListener('keydown',e=>{if(e.key==='Enter')setEvidenceLinks();});
+$('addSite').onclick=()=>{state.sites.push({name:'New research site',domain:'',mentions:0,popups:3,quality:3,security:3,reliability:3,evidence:''});save();render();};
+$('projectNotes').addEventListener('input',e=>{state.notes=e.target.value;save();});
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b===btn);b.classList.toggle('secondary',b!==btn);});document.querySelectorAll('.tabpane').forEach(p=>p.hidden=p.id!==btn.dataset.tab);}));
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='screencheck-research.json';a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.sites))throw Error('Invalid file');state={sites:x.sites,notes:x.notes||''};save();$('projectNotes').value=state.notes;render();alert('Research imported.');}catch(err){alert('Could not import that JSON file.');}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
